@@ -72,6 +72,19 @@
   .grid.single .body{padding:30px 32px}
 
   /* project detail */
+  .award{display:inline-block;background:var(--accent-soft);color:#8c3510;border:1px solid #f1cdb7;font-weight:600;font-size:13px;padding:4px 11px;border-radius:999px;margin:8px 0 2px}
+  .card .award{margin:8px 0 0;align-self:flex-start}
+  .d-body .wide-fig{margin-top:14px}
+  .results{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+  .results th,.results td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  .results th{font-family:var(--mono);font-weight:500;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .results td b{color:var(--accent)}
+  @media (max-width:820px){ .results{font-size:13px} .results th,.results td{padding:7px 5px} }
+
+  .wide-fig{margin:0}
+  .wide-fig img{width:100%;display:block;border-radius:10px;border:1px solid var(--line)}
+  .wide-fig figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+
   img.fit{object-fit:contain !important;background:#fff !important}
 
   .specs{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:10px;margin-top:16px;overflow:hidden}
@@ -147,6 +160,7 @@
     <a class="logo" href="#">connor<span>.</span>stone</a>
     <ul>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#thermal">Thermal</a></li>
       <li><a href="#research">Research</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -174,8 +188,7 @@
     <div class="sec-head"><span class="num">01</span><h2>Experience</h2></div>
     <div class="grid">
       <a class="card" href="#gigagrid" data-project="gigagrid">
-        <!-- To add a photo: upload it to an "images" folder and replace the .ph div with <img src="images/gigagrid.jpg" alt=""> -->
-        <div class="thumb"><div class="ph">[ add photo: images/gigagrid.jpg ]</div></div>
+        <div class="thumb"><img src="images/gigagrid-solar.jpg" alt="Solar panel array"></div>
         <div class="body">
           <div class="meta">GigaGrid · Mechanical Engineering Intern · Summer 2026</div>
           <h3>GigaGrid Mechanical Engineering Internship</h3>
@@ -235,9 +248,28 @@
   </div>
 </section>
 
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">02</span><h2>Projects</h2></div>
+    <div class="grid single">
+      <a class="card" href="#gnome" data-project="gnome">
+        <div class="thumb"><img class="fit" src="images/gnome-final.jpg" alt="EVA glove simulator"></div>
+        <div class="body">
+          <div class="meta">ME 463 Senior Design · Team G.N.O.M.E. · Fall 2026</div>
+          <span class="award">★ Malott Award Finalist</span>
+          <h3>EVA Glove Simulator for NASA Astronaut Training</h3>
+          <p>A low-cost training glove that mimics the limits of NASA's Phase VI spacesuit glove, refined through 11 design iterations and over 130 validation tests.</p>
+          <div class="chips"><span class="chip">3D scanning</span><span class="chip">FDM 3D printing</span><span class="chip">Spring selection</span></div>
+          <span class="more">View project →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section id="thermal">
   <div class="wrap">
-    <div class="sec-head"><span class="num">02</span><h2>Thermal Engineering</h2></div>
+    <div class="sec-head"><span class="num">03</span><h2>Thermal Engineering</h2></div>
     <div class="grid">
       <a class="card" href="#tcr" data-project="tcr">
         <!-- To add a photo: upload it to an "images" folder and replace the .ph div with <img src="images/tcr.jpg" alt=""> -->
@@ -278,7 +310,7 @@
 
 <section id="research">
   <div class="wrap">
-    <div class="sec-head"><span class="num">03</span><h2>Research</h2></div>
+    <div class="sec-head"><span class="num">04</span><h2>Research</h2></div>
     <div class="grid">
       <a class="card" href="#research" data-project="research">
         <!-- To add a photo: upload it to an "images" folder and replace the .ph div with <img src="images/arc-fit.png" alt=""> -->
@@ -309,7 +341,7 @@
 
 <section id="skills">
   <div class="wrap">
-    <div class="sec-head"><span class="num">04</span><h2>Skills &amp; Education</h2></div>
+    <div class="sec-head"><span class="num">05</span><h2>Skills &amp; Education</h2></div>
     <div class="two">
       <div class="panel">
         <h3>CAD &amp; Analysis</h3>
@@ -335,7 +367,7 @@
 
 <section id="coursework">
   <div class="wrap">
-    <div class="sec-head"><span class="num">05</span><h2>Relevant Coursework</h2></div>
+    <div class="sec-head"><span class="num">06</span><h2>Relevant Coursework</h2></div>
     <div class="courses">
       <div class="panel">
         <h3>Design &amp; Mechanics</h3>
@@ -403,6 +435,32 @@
   <div id="modal-content"></div>
 </dialog>
 <div hidden>
+  <!-- Detail page for "EVA Glove Simulator for NASA Astronaut Training". Edit the text below to add more context. -->
+  <div class="detail" id="detail-gnome" hidden>
+    <div class="thumb big"><img class="fit" src="images/gnome-final.jpg" alt="Final EVA glove simulator"></div>
+    <div class="d-body">
+      <div class="meta">ME 463 Senior Design · Team G.N.O.M.E. · Fall 2026</div>
+      <h2>EVA Glove Simulator for NASA Astronaut Training</h2>
+      <span class="award">★ Malott Award Finalist</span>
+      <h4>Overview</h4><p>NASA's Phase VI EVA glove limits an astronaut's dexterity, tactility, grip strength and mobility, but it can only be tested in glove boxes, so astronauts train in lacrosse gloves that don't reproduce those limits. Our five-person team designed an EVA glove simulator that does, for less than the cost of a suit test. The project was named a Malott Award finalist.</p>
+      <h4>Different designs</h4><ul><li>At PDR, a Pugh matrix ranked a modified lacrosse (LAX) glove with elastic resistance highest (21) and a custom pressurized bladder lowest (−7); our sponsor asked us to keep developing the bladder since it resembled a previous EVA glove simulator challenge</li><li>At CDR we prototyped three concepts in parallel: modified LAX gloves (non-destructive and destructive versions), a custom pressurized bladder, and rivet-attached TPU joints</li><li>The bladder nested two neoprene gloves with air between them, clamped to a 6061 aluminum manifold machined on manual lathes and mills, with a 0.3 psi relief vent kept below the 0.58 psi capillary closing pressure</li><li>At FDR we cut to one design: the bladder was representative but too complex for similar results, and the rivet design was the least mature</li></ul>
+      <figure class="wide-fig"><a href="images/gnome-concepts.jpg" target="_blank"><img src="images/gnome-concepts.jpg" alt="CDR concepts, left to right: modified LAX glove, custom pressurized bladder, rivet-attached TPU joints" loading="lazy"></a><figcaption>CDR concepts, left to right: modified LAX glove, custom pressurized bladder, rivet-attached TPU joints</figcaption></figure>
+      <h4>Design iteration</h4><ul><li>Went through 11 iterations of the finger spring attachment, solving sliding, finger constriction, fabric pulling, sewing issues, springs falling off or out of alignment, and fingertip pressure</li><li>Shrank the spring anchors while making them safer and more comfortable</li><li>Heavy springs pulled the fabric and hurt the fingers, so we added glove liners and lighter springs, cutting spring force by about 38%</li><li>Screened McMaster springs with a reusable calculator against a 5 N finger force limit; the starting spring (5108N037) gave 4.73 N at the finger joints and needed 0.692 in of its rated 0.711 in of stretch</li><li>Used FMEA throughout: 9 failure modes were eliminated through design changes and 18 of 19 were mitigated</li></ul>
+      <figure class="wide-fig"><a href="images/gnome-iterations.jpg" target="_blank"><img src="images/gnome-iterations.jpg" alt="All 11 iterations of the finger spring attachment" loading="lazy"></a><figcaption>All 11 iterations of the finger spring attachment</figcaption></figure>
+      <h4>Final design</h4><ul><li>Built on a commercially available lacrosse glove for safety and familiarity</li><li>PLA dorsal plate modeled from a 3D scan of the glove for a form fit, with heat-set inserts and Velcro straps; it reduces mobility and anchors every spring</li><li>3D-printed spring anchors sewn to the fingers, connected to springs with cotter pins to provide restoring force</li><li>Glove liner reduces tactility and grip strength without needing heavy springs</li><li>Simple 12-step manufacturing and assembly process using only 2 printed parts and 7 off-the-shelf parts</li></ul>
+      <h4>Testing &amp; results</h4><ul><li>Recreated 6 NASA-designed tests: tactility bump test, grip strength, bow tying, knot tying, Purdue pegboard and mobility</li><li>Ran over 130 tests across 5 subjects, with test rigs built from NASA engineering drawings and a MATLAB data program</li><li>Our simulator restricts the hand closer to the real Phase VI glove than NASA's current lacrosse gloves on dexterity, grip and tactility</li><li>Met 10 engineering requirements, partially met 2 and missed 3</li></ul>
+      <table class="results"><thead><tr><th>Test</th><th>NASA Phase VI (target)</th><th>LAX glove (current)</th><th>Our simulator</th></tr></thead><tbody>
+<tr><td>Dexterity (time vs. bare hand)</td><td>3.2×</td><td>2.1×</td><td><b>3.4×</b></td></tr>
+<tr><td>Grip strength (% of bare hand)</td><td>46%</td><td>85%</td><td><b>54%</b></td></tr>
+<tr><td>Tactility (force to feel a bump)</td><td>11.2×</td><td>4.6×</td><td><b>7.9×</b></td></tr>
+<tr><td>Mobility (largest cylinder handled)</td><td>4.8 in</td><td>4.3 in</td><td><b>3.4 in</b></td></tr>
+</tbody></table>
+      <figure class="wide-fig"><a href="images/gnome-test-rig.jpg" target="_blank"><img src="images/gnome-test-rig.jpg" alt="Tactility bump test rig with bump specimens and the MATLAB program" loading="lazy"></a><figcaption>Tactility bump test rig with bump specimens and the MATLAB program</figcaption></figure>
+      <h4>Budget</h4><ul><li>Kept the total project spend to $552 while prototyping three concepts in parallel and testing 11 finger-attachment iterations</li><li>Held costs down by building on commercially available gloves and hardware and 3D printing custom parts in-house</li><li>Final prototype unit cost was $155.71, above the $120 target, which we identified as a next step to bring down</li><li>Commercialization estimate: about $300 cost of goods per glove, $2,300 suggested retail ($5,800 for a set of three sizes), a 69–74% margin and over $1.1M in potential revenue</li></ul>
+      <h4>Tools &amp; skills</h4><div class="chips"><span class="chip">3D scanning</span><span class="chip">FDM 3D printing</span><span class="chip">Spring selection</span><span class="chip">FMEA</span><span class="chip">Validation testing</span><span class="chip">MATLAB</span><span class="chip">Budgeting</span></div>
+    </div>
+  </div>
+
   <!-- Detail page for "Tesla Model 3 Battery Thermal Path Analysis". Edit the text below to add more context. -->
   <div class="detail" id="detail-tesla" hidden>
     <div class="thumb big"><img class="fit" src="images/tesla-cell-diagram.jpg" alt="Cell heat transfer diagram"></div>
@@ -448,7 +506,7 @@
 
   <!-- Detail page for "GigaGrid Mechanical Engineering Internship". Edit the text below to add more context; add photos the same way as the cards. -->
   <div class="detail" id="detail-gigagrid" hidden>
-    <div class="thumb big"><div class="ph">[ add photo: images/gigagrid.jpg ]</div></div>
+    <div class="thumb big"><img src="images/gigagrid-solar.jpg" alt="Solar panel array"></div>
     <div class="d-body">
       <div class="meta">GigaGrid · Mechanical Engineering Intern · Jun–Aug 2026</div>
       <h2>GigaGrid Mechanical Engineering Internship</h2>
@@ -483,7 +541,8 @@
       <h4>Overview</h4><p>As a member of Purdue Formula SAE's chassis team, I worked on the front of the car: the structure that protects the driver's feet in a frontal impact and the pedal box that has to fit drivers of different sizes.</p>
       <h4>What I did</h4><ul><li>Ran FEA on the front bulkhead and anti-intrusion plate and iterated the design under loading conditions up to 50 kN</li><li>Engineered a modular part in the team's wooden car model that let the pedal box be moved quickly between positions</li><li>Used statics and stress calculations on the pedal-box rail design to confirm the material choice</li></ul>
       <h4>Results</h4><ul><li>Reached an ultimate safety factor of 1.4 at loads up to 50 kN</li><li>Faster ergonomic fitting across multiple driver profiles</li></ul>
-      <h4>Tools &amp; skills</h4><div class="chips"><span class="chip">FEA</span><span class="chip">Statics</span><span class="chip">Stress analysis</span><span class="chip">Ergonomics</span></div>
+      <h4>Analysis</h4><figure class="wide-fig"><a href="images/fsae-ansys-stress.jpg" target="_blank"><img src="images/fsae-ansys-stress.jpg" alt="Ansys von Mises stress plot" loading="lazy"></a><figcaption>Ansys static structural result: equivalent (von Mises) stress, max ≈ 81 MPa</figcaption></figure>
+      <h4>Tools &amp; skills</h4><div class="chips"><span class="chip">FEA</span><span class="chip">Ansys</span><span class="chip">Statics</span><span class="chip">Stress analysis</span><span class="chip">Ergonomics</span></div>
     </div>
   </div>
 
