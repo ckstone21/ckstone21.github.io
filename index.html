@@ -52,7 +52,7 @@
   .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s, box-shadow .2s}
   .card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(22,24,29,.08)}
   .thumb{aspect-ratio:16/9;background:#eceae3;display:grid;place-items:center;position:relative;overflow:hidden}
-  .thumb img{width:100%;height:100%;object-fit:cover}
+  .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .thumb .ph{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:center;padding:10px}
   .body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
   .meta{font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
@@ -72,6 +72,8 @@
   .grid.single .body{padding:30px 32px}
 
   /* project detail */
+  img.fit{object-fit:contain !important;background:#fff !important}
+
   .specs{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:10px;margin-top:16px;overflow:hidden}
   .specs div{padding:14px 16px;border-right:1px solid var(--line)}
   .specs div:last-child{border-right:0}
@@ -195,8 +197,7 @@
       </a>
 
       <a class="card" href="#epics" data-project="epics">
-        <!-- To add a photo: upload it to an "images" folder and replace the .ph div with <img src="images/epics.jpg" alt=""> -->
-        <div class="thumb"><div class="ph">[ add photo: images/epics.jpg ]</div></div>
+        <div class="thumb"><img class="fit" src="images/epics-generator-mount.jpg" alt="Friction-drive generator mount CAD"></div>
         <div class="body">
           <div class="meta">EPICS · Project Archivist · 2023–2024</div>
           <h3>Bicycle-Powered Generator Display</h3>
@@ -250,6 +251,16 @@
         </div>
       </a>
 
+      <a class="card" href="#tesla" data-project="tesla">
+        <div class="thumb"><img class="fit" src="images/tesla-coolant-loop.jpg" alt="Coolant loop diagram"></div>
+        <div class="body">
+          <div class="meta">ME 511 · Heat Transfer in Electronic Systems · Fall 2026</div>
+          <h3>Tesla Model 3 Battery Thermal Path Analysis</h3>
+          <p>A thermal resistance model of how heat leaves a Tesla Model 3 battery cell during 250 kW supercharging.</p>
+          <div class="chips"><span class="chip">Heat transfer</span><span class="chip">Thermal resistance networks</span><span class="chip">Convection</span></div>
+          <span class="more">View project →</span>
+        </div>
+      </a>
       <a class="card" href="#coldplate" data-project="coldplate">
         <!-- To add a photo: upload it to an "images" folder and replace the .ph div with <img src="images/coldplate.png" alt=""> -->
         <div class="thumb"><div class="ph">[ add photo: images/coldplate.png ]</div></div>
@@ -392,6 +403,21 @@
   <div id="modal-content"></div>
 </dialog>
 <div hidden>
+  <!-- Detail page for "Tesla Model 3 Battery Thermal Path Analysis". Edit the text below to add more context. -->
+  <div class="detail" id="detail-tesla" hidden>
+    <div class="thumb big"><img class="fit" src="images/tesla-cell-diagram.jpg" alt="Cell heat transfer diagram"></div>
+    <div class="d-body">
+      <div class="meta">ME 511 · Heat Transfer in Electronic Systems · Fall 2026</div>
+      <h2>Tesla Model 3 Battery Thermal Path Analysis</h2>
+      <a class="btn doc" href="files/Tesla_Battery_Thermal_Analysis_Report.pdf" target="_blank">Read the full report (PDF) ↗</a>
+      <h4>Overview</h4><p>The Tesla Model 3 Long Range pack holds 4,416 2170 cells, arranged as 96 series groups of 46 parallel cells across four modules, and cooled by liquid flowing through ribbon channels between the cells. I modeled the heat path from a single cell, through its adhesive and the aluminum ribbon wall, into the coolant to estimate how hot a cell gets while supercharging.</p>
+      <h4>What I did</h4><ul><li>Mapped the supercharging cooling loop (chiller, Superbottle, battery pack) and treated the chiller as a constant 25 °C coolant boundary at steady state</li><li>Estimated heat generation: 250 kW at 350 V gives 714 A, or 15.5 A per cell across 46 parallel cells; with about 20 mΩ internal resistance, that is about 4.8 W per cell</li><li>Built a thermal resistance network from the cell surface to the coolant, using radial conduction through the adhesive (0.352 K/W) and aluminum ribbon wall (0.00193 K/W)</li><li>Found the coolant flow is laminar (Re ≈ 152, Pr ≈ 26), giving Nu = 4.12, h ≈ 1,292 W/m²K and a convective resistance of 0.228 K/W</li></ul>
+      <h4>Results</h4><ul><li>A cell at the coolant inlet rises 2.79 °C, to about 27.8 °C, well below the 45 °C limit</li><li>The adhesive is the largest resistance in the path, and cells further downstream run hotter as the coolant warms</li><li>Suggested improvements: colder coolant or limiting charge power as cells heat, more cell-to-ribbon contact, and higher-conductivity adhesive or wall material</li></ul>
+      <h4>Figures</h4><div class="gallery"><figure><a href="images/tesla-cell-diagram.jpg" target="_blank"><img class="fit" src="images/tesla-cell-diagram.jpg" alt="Simplified 2170 cell with its heat transfer layers" loading="lazy"></a><figcaption>Simplified 2170 cell with its heat transfer layers</figcaption></figure><figure><a href="images/tesla-coolant-loop.jpg" target="_blank"><img class="fit" src="images/tesla-coolant-loop.jpg" alt="Simplified coolant loop during supercharging" loading="lazy"></a><figcaption>Simplified coolant loop during supercharging</figcaption></figure><figure><a href="images/tesla-resistance-network.jpg" target="_blank"><img class="fit" src="images/tesla-resistance-network.jpg" alt="Thermal resistance network from cell to coolant" loading="lazy"></a><figcaption>Thermal resistance network from cell to coolant</figcaption></figure></div>
+      <h4>Tools &amp; skills</h4><div class="chips"><span class="chip">Heat transfer</span><span class="chip">Thermal resistance networks</span><span class="chip">Convection</span><span class="chip">Battery thermal management</span><span class="chip">Technical writing</span></div>
+    </div>
+  </div>
+
   <!-- Detail page for "Solid-State Battery Cathode Model Optimization". Edit the text below to add more context; add photos the same way as the cards. -->
   <div class="detail" id="detail-ssb" hidden>
     <div class="thumb big"><div class="ph">[ add photo: images/ssb.png ]</div></div>
@@ -476,13 +502,14 @@
 
   <!-- Detail page for "Bicycle-Powered Generator Display". Edit the text below to add more context; add photos the same way as the cards. -->
   <div class="detail" id="detail-epics" hidden>
-    <div class="thumb big"><div class="ph">[ add photo: images/epics.jpg ]</div></div>
+    <div class="thumb big"><img class="fit" src="images/epics-generator-mount.jpg" alt="Friction-drive generator mount CAD"></div>
     <div class="d-body">
       <div class="meta">EPICS · Project Archivist · 2023–2024</div>
       <h2>Bicycle-Powered Generator Display</h2>
       <h4>Overview</h4><p>In Purdue's EPICS program, our multidisciplinary team built a bicycle-powered generator that drives an illuminated display. I designed hardware and also served as the team's Project Archivist.</p>
       <h4>What I did</h4><ul><li>Designed and prototyped the generator system and illuminated display</li><li>Applied design-for-assembly to cut down the number of parts</li><li>Engineered a detachable friction-drive generator mount, sized to limit shaft deflection under radial load</li><li>Ran the team's documentation strategy, guiding contributors to record design rationale, tradeoffs and test results</li></ul>
       <h4>Results</h4><ul><li>Part count reduced by 50%, simplifying assembly and removing potential failure points</li><li>Shaft deflection held to 0.05 mm under a 30 N radial load, keeping alignment and reducing vibration</li><li>Documentation that let later teams pick up the project</li></ul>
+      <h4>Gallery</h4><div class="gallery"><figure><a href="images/epics-generator-mount.jpg" target="_blank"><img class="fit" src="images/epics-generator-mount.jpg" alt="Detachable friction-drive generator mount (CAD)" loading="lazy"></a><figcaption>Detachable friction-drive generator mount (CAD)</figcaption></figure><figure><a href="images/epics-bracket.jpg" target="_blank"><img class="fit" src="images/epics-bracket.jpg" alt="Sheet-metal mounting bracket (CAD)" loading="lazy"></a><figcaption>Sheet-metal mounting bracket (CAD)</figcaption></figure></div>
       <h4>Tools &amp; skills</h4><div class="chips"><span class="chip">DFA</span><span class="chip">Prototyping</span><span class="chip">Shaft design</span><span class="chip">Technical documentation</span></div>
     </div>
   </div>
